@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wells Fargo - Online Banking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .wf-green { color: #00ff88; }
+    .glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); }
+    .header-bg { background: linear-gradient(to right, #1a1a1a, #0f172a); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+  <!-- LOGIN PAGE -->
+  <div id="login" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-zinc-900 to-black">
+    <div class="glass border border-[#00ff88]/30 rounded-3xl w-full max-w-md p-10 mx-4 shadow-2xl">
+      <div class="flex justify-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-[#00ff88] text-black font-black text-3xl flex items-center justify-center rounded-xl">WF</div>
+          <div>
+            <h1 class="text-3xl font-bold tracking-tighter">Wells Fargo</h1>
+            <p class="text-xs text-zinc-400 -mt-1">Member FDIC</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-semibold text-center mb-8">Sign in to Online Banking</h2>
+
+      <div class="space-y-6">
+        <div>
+          <label class="block text-sm text-zinc-400 mb-2">Username</label>
+          <input id="user" value="ayomide.harps" type="text" class="w-full px-5 py-4 bg-zinc-900 border border-zinc-700 focus:border-[#00ff88] rounded-2xl outline-none">
+        </div>
+        <div>
+          <label class="block text-sm text-zinc-400 mb-2">Password</label>
+          <input id="pass" value="demo123" type="password" class="w-full px-5 py-4 bg-zinc-900 border border-zinc-700 focus:border-[#00ff88] rounded-2xl outline-none">
+        </div>
+
+        <button onclick="login()" class="w-full bg-[#00ff88] hover:bg-emerald-400 text-black font-bold py-4 rounded-2xl text-lg transition-all">
+          Sign In
+        </button>
+
+        <div class="flex justify-between text-sm">
+          <a href="#" class="text-[#00ff88] hover:underline">Forgot Password?</a>
+          <a href="#" class="text-[#00ff88] hover:underline">Enroll Now</a>
+        </div>
+      </div>
+
+      <p class="text-center text-[10px] text-zinc-500 mt-10">© 2026 Wells Fargo Bank, N.A. All rights reserved.<br>
+      This is a <span class="text-amber-400">portfolio demo only</span></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden min-h-screen bg-zinc-950">
+    <!-- Top Bar -->
+    <header class="header-bg border-b border-[#00ff88]/20 fixed w-full z-50">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-9 h-9 bg-[#00ff88] text-black font-black flex items-center justify-center rounded-lg">WF</div>
+          <div class="font-bold text-2xl tracking-tight">Wells Fargo</div>
+        </div>
+        <div class="flex items-center gap-8 text-sm">
+          <span class="cursor-pointer hover:text-[#00ff88]">Accounts</span>
+          <span onclick="showTransfer()" class="cursor-pointer hover:text-[#00ff88]">Transfer</span>
+          <span class="cursor-pointer hover:text-[#00ff88]">Bill Pay</span>
+          <span onclick="logout()" class="cursor-pointer text-red-400">Sign Out</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <p class="text-sm font-medium">Ayomide O.</p>
+            <p class="text-xs text-zinc-400">Account ending ••••4281</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="pt-24 max-w-7xl mx-auto px-6 pb-10">
+      <!-- Balance -->
+      <div class="glass border border-[#00ff88]/30 rounded-3xl p-8 mb-8">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="uppercase text-xs tracking-widest text-zinc-400">Total Available</p>
+            <p class="text-6xl font-bold wf-green tracking-tighter">$47,829.36</p>
+            <p class="text-emerald-400 text-sm mt-1">+$1,284.50 this month</p>
+          </div>
+          <div class="text-right">
+            <button onclick="showTransfer()" class="bg-[#00ff88] text-black px-8 py-3.5 rounded-2xl font-semibold hover:scale-105 transition">Make a Transfer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accounts -->
+      <div class="grid md:grid-cols-3 gap-6 mb-10">
+        <div class="glass border border-zinc-700 rounded-3xl p-7">
+          <p class="text-sm text-zinc-400">Everyday Checking</p>
+          <p class="text-4xl font-semibold mt-3">$8,392.45</p>
+          <p class="text-xs text-emerald-400">•••• 4281</p>
+        </div>
+        <div class="glass border border-zinc-700 rounded-3xl p-7">
+          <p class="text-sm text-zinc-400">Premium Savings</p>
+          <p class="text-4xl font-semibold mt-3">$32,450.00</p>
+          <p class="text-xs text-emerald-400">4.30% APY</p>
+        </div>
+        <div class="glass border border-zinc-700 rounded-3xl p-7">
+          <p class="text-sm text-zinc-400">Investment Portfolio</p>
+          <p class="text-4xl font-semibold mt-3">$6,986.91</p>
+          <p class="text-xs text-amber-400">+12.4% YTD</p>
+        </div>
+      </div>
+
+      <!-- Transactions -->
+      <div class="glass border border-[#00ff88]/20 rounded-3xl p-8">
+        <h2 class="text-xl font-semibold mb-6 flex items-center gap-2"><i class="fas fa-history"></i> Recent Activity</h2>
+        <div class="space-y-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="font-medium">Starbucks • Coffee</p>
+              <p class="text-xs text-zinc-500">Today • Debit Card</p>
+            </div>
+            <p class="text-red-400 font-medium">-$7.85</p>
+          </div>
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="font-medium">Direct Deposit - Harps Tech</p>
+              <p class="text-xs text-zinc-500">Yesterday • ACH Credit</p>
+            </div>
+            <p class="text-emerald-400 font-medium">+$2,150.00</p>
+          </div>
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="font-medium">Transfer to Savings</p>
+              <p class="text-xs text-zinc-500">May 27 • Internal</p>
+            </div>
+            <p class="text-red-400 font-medium">-$500.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div id="transferModal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[100]">
+    <div class="glass border border-[#00ff88] rounded-3xl max-w-md w-full mx-4 p-8">
+      <h3 class="text-2xl font-bold mb-6">Send Money</h3>
+      <input type="text" placeholder="Recipient Name or Email" class="w-full px-5 py-4 bg-zinc-900 border border-zinc-700 rounded-2xl mb-4">
+      <input type="text" placeholder="Account / Routing Number" class="w-full px-5 py-4 bg-zinc-900 border border-zinc-700 rounded-2xl mb-4">
+      <input type="number" placeholder="Amount" class="w-full px-5 py-4 bg-zinc-900 border border-zinc-700 rounded-2xl mb-6">
+      
+      <div class="flex gap-4">
+        <button onclick="closeModal()" class="flex-1 py-4 border border-zinc-600 rounded-2xl">Cancel</button>
+        <button onclick="sendMoney()" class="flex-1 bg-[#00ff88] text-black font-bold py-4 rounded-2xl">Send Securely</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+    }
+
+    function logout() {
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('login').classList.remove('hidden');
+    }
+
+    function showTransfer() {
+      document.getElementById('transferModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('transferModal').classList.add('hidden');
+    }
+
+    function sendMoney() {
+      alert("✅ Transfer Initiated Successfully!\n(This is a portfolio demo only)");
+      closeModal();
+    }
+
+    // Keyboard support for login
+    document.addEventListener('keypress', function(e) {
+      if (e.key === "Enter") login();
+    });
+  </script>
+</body>
+</html>index
