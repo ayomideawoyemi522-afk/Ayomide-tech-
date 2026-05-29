@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayomide | Harps Tech Dynamic ID</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000000;
+      color: #00ff88;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .id-card {
+      width: 400px;
+      height: 560px;
+      background: #000000;
+      border: 5px solid #00ff88;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 255, 136, 0.7);
+      transition: all 0.6s ease;
+    }
+
+    .id-card.lockdown {
+      border-color: #ff0033;
+      box-shadow: 0 0 60px rgba(255, 0, 51, 0.8);
+      filter: brightness(0.85);
+    }
+
+    .glow-layer {
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle, rgba(0,255,136,0.15) 30%, transparent 70%);
+      animation: rotate-glow 20s linear infinite;
+    }
+
+    @keyframes rotate-glow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .header {
+      height: 160px;
+      background: linear-gradient(135deg, #00ff88, #00cc6b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo {
+      width: 95px;
+      height: 95px;
+      background: #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #00ff88;
+      border: 5px solid #000;
+    }
+
+    .content {
+      padding: 35px 30px;
+      text-align: center;
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .rank {
+      font-size: 17px;
+      font-weight: 600;
+      color: #aaffcc;
+      margin: 8px 0 25px;
+    }
+
+    .id-number {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      padding: 14px 0;
+      border-top: 3px solid #00ff88;
+      border-bottom: 3px solid #00ff88;
+    }
+
+    .status {
+      margin-top: 25px;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .status.active {
+      background: #00ff88;
+      color: #000;
+    }
+
+    .status.inactive {
+      background: #ff0033;
+      color: white;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      border-top: 1px dashed #00ff88;
+      opacity: 0.8;
+    }
+
+    .scan {
+      position: absolute;
+      bottom: 100px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #00ff88, transparent);
+      animation: scan 4s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(360px); }
+    }
+
+    .signature {
+      position: absolute;
+      bottom: 65px;
+      right: 30px;
+      font-size: 11px;
+      opacity: 0.4;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="id-card" id="idCard">
+    <div class="glow-layer"></div>
+    
+    <div class="header">
+      <div class="logo">HT</div>
+    </div>
+    
+    <div class="content">
+      <div class="name" id="displayName">AYOMIDE</div>
+      <div class="rank" id="displayRank">JUNIOR DEVELOPER</div>
+      <div class="id-number" id="displayID">HT-001</div>
+      
+      <div class="status active" id="status">ACTIVE</div>
+    </div>
+    
+    <div class="scan"></div>
+    
+    <div class="footer">
+      HARPS TECH SCHOOL • PRECISION DIVISION
+    </div>
+    
+    <div class="signature" id="signature">SIG: HT-MAINFRAME-2026</div>
+  </div>
+
+  <script>
+    // ==================== DYNAMIC DATA ====================
+    const developerData = {
+      name: "Ayomide",
+      rank: "Junior Developer",
+      harpsID: "HT-001",
+      is_active: true,           // ← Change to false to test lockdown mode
+      issueDate: "May 29, 2026"
+    };
+
+    // ==================== INJECT DATA ====================
+    function loadIDCard() {
+      document.getElementById('displayName').textContent = developerData.name.toUpperCase();
+      document.getElementById('displayRank').textContent = developerData.rank.toUpperCase();
+      document.getElementById('displayID').textContent = developerData.harpsID;
+      
+      const statusEl = document.getElementById('status');
+      const card = document.getElementById('idCard');
+      
+      if (developerData.is_active) {
+        statusEl.textContent = "ACTIVE";
+        statusEl.className = "status active";
+        card.classList.remove('lockdown');
+      } else {
+        statusEl.textContent = "LOCKDOWN";
+        statusEl.className = "status inactive";
+        card.classList.add('lockdown');
+      }
+
+      // Digital Signature Watermark
+      document.getElementById('signature').textContent = `SIG: HT-MAINFRAME-${new Date().getFullYear()}`;
+    }
+
+    // Load the card when page opens
+    window.onload = loadIDCard;
+
+    // Bonus: Click card to toggle active status (for demo)
+    document.getElementById('idCard').addEventListener('click', () => {
+      developerData.is_active = !developerData.is_active;
+      loadIDCard();
+    });
+  </script>
+</body>
+  </html>
